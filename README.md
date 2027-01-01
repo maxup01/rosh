@@ -1,4 +1,4 @@
-# 🏟️ rosh: Robust Cross-Platform Shell Engine
+# rosh: Robust Cross-Platform Shell Engine
 
 ---
 
@@ -9,13 +9,16 @@ Most shells are platform-specific. Building a shell in Rust allowed me to dive d
 
 ---
 
-## 🛠️ Getting Started
+## Getting Started
 
 ### Prerequisites
-* [Rust & Cargo](https://rustup.rs/) (1.90.0)
+
+- [Rust & Cargo](https://rustup.rs/) (1.90.0)
 
 ### Build & Run
+
 1. **Clone the repository:**
    ```bash
    git clone https://github.com/maxup01/rosh.git
    cd rosh
+   ```
