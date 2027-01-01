@@ -3,7 +3,7 @@ use std::path::{Path, PathBuf};
 #[cfg(windows)]
 use std::sync::OnceLock;
 
-use error::RomashError;
+use error::RoshError;
 #[cfg(windows)]
 use regex::Regex;
 
@@ -19,7 +19,7 @@ impl DirectoryManager {
     }
 
     /// Changes shell working directory if input is valid
-    pub fn change_directory(&mut self, input: &str) -> Result<(), RomashError> {
+    pub fn change_directory(&mut self, input: &str) -> Result<(), RoshError> {
         let path_after_change: PathBuf = if Self::is_absolute(input) {
             PathBuf::from(&input)
         } else {
@@ -30,7 +30,7 @@ impl DirectoryManager {
                     "" | "." => {}
                     ".." => {
                         if !path.pop() {
-                            return Err(RomashError::PathAboveRoot);
+                            return Err(RoshError::PathAboveRoot);
                         }
                     }
                     _ => path.push(arg),

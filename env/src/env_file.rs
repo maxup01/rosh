@@ -1,4 +1,4 @@
-use error::RomashError;
+use error::RoshError;
 use std::{
     collections::HashMap,
     fs::{self, File, OpenOptions},
@@ -14,7 +14,7 @@ pub struct EnvFileManager {
 }
 
 impl EnvFileManager {
-    pub fn new(file_path: &Path) -> Result<Self, RomashError> {
+    pub fn new(file_path: &Path) -> Result<Self, RoshError> {
         let file = OpenOptions::new()
             .read(true)
             .write(true)
@@ -29,7 +29,7 @@ impl EnvFileManager {
     }
 
     /// Returns all environment variables included in desired file, if reading line fails returns error
-    pub fn get_all_env_variables(&self) -> Result<HashMap<String, String>, RomashError> {
+    pub fn get_all_env_variables(&self) -> Result<HashMap<String, String>, RoshError> {
         let mut file_ref = &self.file;
         file_ref.rewind()?;
 
@@ -62,7 +62,7 @@ impl EnvFileManager {
     }
 
     /// Updates value when variable exists, but if not it creates new one with given data
-    pub fn update(&mut self, key: &str, value: &str) -> Result<(), RomashError> {
+    pub fn update(&mut self, key: &str, value: &str) -> Result<(), RoshError> {
         const ENV_TEMPORARY_FILE_NAME: &str = ".temp-rmshsrc";
 
         let mut existing_variables = self.get_all_env_variables()?;

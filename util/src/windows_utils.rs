@@ -1,8 +1,8 @@
-use error::RomashError;
+use error::RoshError;
 use std::{fs::OpenOptions, path::Path, process::Stdio};
 
 /// Creates file if not exists and truncates if it exists
-pub fn get_file_handle<P: AsRef<Path>>(path: P) -> Result<Stdio, RomashError> {
+pub fn get_file_handle<P: AsRef<Path>>(path: P) -> Result<Stdio, RoshError> {
     let file = OpenOptions::new()
         .read(true)
         .write(true)

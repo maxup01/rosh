@@ -1,4 +1,4 @@
-use error::RomashError;
+use error::RoshError;
 use std::collections::HashMap;
 
 #[cfg(windows)]
@@ -32,7 +32,7 @@ pub struct EnvManager {
 
 impl EnvManager {
     #[cfg(unix)]
-    pub fn new() -> Result<Self, RomashError> {
+    pub fn new() -> Result<Self, RoshError> {
         // Retrieve user data
         let result: Option<User> = User::from_uid(geteuid())?;
 
@@ -58,12 +58,12 @@ impl EnvManager {
                 env_file_manager,
             })
         } else {
-            Err(RomashError::UserNotFound(geteuid().as_raw()))
+            Err(RoshError::UserNotFound(geteuid().as_raw()))
         }
     }
 
     #[cfg(windows)]
-    pub fn new() -> Result<Self, RomashError> {
+    pub fn new() -> Result<Self, RoshError> {
         const MAX_PATH_LEN: usize = 256;
         const SHELL_ENV_STRING: PCWSTR = core::w!("%ComSpec%");
         const HOME_ENV_STRING: PCWSTR = core::w!("%USERPROFILE%");
@@ -124,7 +124,7 @@ impl EnvManager {
         key: String,
         value: String,
         update_type: EnvUpdate,
-    ) -> Result<(), RomashError> {
+    ) -> Result<(), RoshError> {
         let should_update = match self
             .env_variables
             .get(key.as_str())

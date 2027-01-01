@@ -2,7 +2,7 @@ use std::io;
 use thiserror::Error;
 
 #[derive(Debug, Error)]
-pub enum RomashError {
+pub enum RoshError {
     #[cfg(unix)]
     #[error("unix error: {0}")]
     Unix(#[from] nix::Error),

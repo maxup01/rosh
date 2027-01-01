@@ -1,4 +1,4 @@
-use error::RomashError;
+use error::RoshError;
 use regex::Regex;
 use std::{
     borrow::Cow,
@@ -58,14 +58,14 @@ pub fn parse_declarated_variable(input: &str) -> Option<(String, String)> {
 }
 
 #[cfg(unix)]
-pub fn get_process_current_directory() -> Result<PathBuf, RomashError> {
+pub fn get_process_current_directory() -> Result<PathBuf, RoshError> {
     let path = getcwd()?;
 
     Ok(path)
 }
 
 #[cfg(windows)]
-pub fn get_process_current_directory() -> Result<PathBuf, RomashError> {
+pub fn get_process_current_directory() -> Result<PathBuf, RoshError> {
     unsafe {
         // 1. Create a buffer to hold the path.
         // MAX_PATH (260) is standard, but paths can be longer
@@ -75,7 +75,7 @@ pub fn get_process_current_directory() -> Result<PathBuf, RomashError> {
         let size = GetCurrentDirectoryW(Some(&mut buffer));
 
         if size == 0 {
-            return Err(RomashError::Windows(core::Error::from_thread()));
+            return Err(RoshError::Windows(core::Error::from_thread()));
         }
 
         // 3. Convert the UTF-16 buffer to a OsString
@@ -95,14 +95,14 @@ pub fn is_directory(st_mode: u32) -> bool {
 }
 
 #[cfg(unix)]
-pub fn change_process_directory<P: AsRef<Path>>(path: P) -> Result<(), RomashError> {
+pub fn change_process_directory<P: AsRef<Path>>(path: P) -> Result<(), RoshError> {
     chdir(path.as_ref())?;
 
     Ok(())
 }
 
 #[cfg(windows)]
-pub fn change_process_directory<P: AsRef<Path>>(path: P) -> Result<(), RomashError> {
+pub fn change_process_directory<P: AsRef<Path>>(path: P) -> Result<(), RoshError> {
     let path_str = path.as_ref().to_str().expect("Invalid characters");
     let path_h = HSTRING::from(path_str);
 
@@ -110,17 +110,17 @@ pub fn change_process_directory<P: AsRef<Path>>(path: P) -> Result<(), RomashErr
         let file_attr = GetFileAttributesW(&path_h);
 
         if file_attr == INVALID_FILE_ATTRIBUTES {
-            return Err(RomashError::Windows(core::Error::from_thread()));
+            return Err(RoshError::Windows(core::Error::from_thread()));
         }
 
         if (file_attr & FILE_ATTRIBUTE_DIRECTORY.0) != 0 {
             if SetCurrentDirectoryW(&path_h).into() {
                 Ok(())
             } else {
-                Err(RomashError::Windows(core::Error::from_thread()))
+                Err(RoshError::Windows(core::Error::from_thread()))
             }
         } else {
-            Err(RomashError::Windows(core::Error::from_thread()))
+            Err(RoshError::Windows(core::Error::from_thread()))
         }
     }
 }

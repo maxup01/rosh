@@ -26,8 +26,8 @@ use nix::{
 #[cfg(unix)]
 const COMMAND_NOT_FOUND: i32 = 127;
 
-const COMMAND_NOT_FOUND_MESSAGE: &str = "romash: command not found";
-const COMMAND_OTHER_ERROR_MESSAGE: &str = "romash: something failed during command execution";
+const COMMAND_NOT_FOUND_MESSAGE: &str = "rosh: command not found";
+const COMMAND_OTHER_ERROR_MESSAGE: &str = "rosh: something failed during command execution";
 
 pub struct Executor;
 
@@ -46,7 +46,7 @@ impl Executor {
 
         // Unwrap is used here because when env_manager was created succesfully, USER env variable should exists
         let shell_prompt = format!(
-            "[{}-romash]$ ",
+            "[{}-rosh]$ ",
             env_manager.get_value(USER_VARIABLE_KEY).unwrap()
         );
 
@@ -102,7 +102,7 @@ impl Executor {
     /// Handles cd command
     fn handle_cd(directory_manager: &mut DirectoryManager, input: &str) {
         if directory_manager.change_directory(input).is_err() {
-            println!("romash: cd: No such directory");
+            println!("rosh: cd: No such directory");
         }
     }
 
@@ -135,11 +135,11 @@ impl Executor {
             Self::handle_pwd(directory_manager);
         } else if program == "persist" {
             if Self::handle_env_update(env_manager, input, EnvUpdate::Persistent).is_err() {
-                println!("romash: persist: Invalid variable declaration")
+                println!("rosh: persist: Invalid variable declaration")
             }
         } else if program == "export" {
             if Self::handle_env_update(env_manager, input, EnvUpdate::Local).is_err() {
-                println!("romash: export: Invalid variable declaration")
+                println!("rosh: export: Invalid variable declaration")
             }
         } else {
             Self::handle_execute_block(cmd);
@@ -177,7 +177,7 @@ impl Executor {
                     .collect::<Vec<CString>>();
 
                 // Creates this pipe to chain children processes
-                let (new_read_fd, new_write_fd) = pipe().expect("romash: piping error");
+                let (new_read_fd, new_write_fd) = pipe().expect("rosh: piping error");
                 let is_there_further_child = cmd.execution_block_ref().is_some();
 
                 match unsafe { fork() } {

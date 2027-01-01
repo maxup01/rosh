@@ -1,9 +1,9 @@
-use error::RomashError;
+use error::RoshError;
 use nix::unistd::dup2;
 use std::{fs::OpenOptions, os::unix::io::OwnedFd, path::Path};
 
 /// Creates or truncates file with given path depending oon if file exists and point file descriptor
-pub fn attach_file_to_fd<P: AsRef<Path>>(path: P, fd: &mut OwnedFd) -> Result<(), RomashError> {
+pub fn attach_file_to_fd<P: AsRef<Path>>(path: P, fd: &mut OwnedFd) -> Result<(), RoshError> {
     let file = OpenOptions::new()
         .read(true)
         .write(true)

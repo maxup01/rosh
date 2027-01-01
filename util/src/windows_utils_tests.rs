@@ -54,7 +54,7 @@ fn test_stdio_redirection_works() {
     // 2. Spawn a simple windows command (cmd /c echo) 
     // and attach our Stdio to its stdout
     let status = Command::new("cmd")
-        .args(["/C", "echo", "hello_romash"])
+        .args(["/C", "echo", "hello_rosh"])
         .stdout(stdio)
         .status()
         .expect("Failed to execute command");
@@ -66,7 +66,7 @@ fn test_stdio_redirection_works() {
     let mut f = fs::File::open(&test_file).unwrap();
     f.read_to_string(&mut content).unwrap();
 
-    assert!(content.contains("hello_romash"), "Redirection failed to write to file");
+    assert!(content.contains("hello_rosh"), "Redirection failed to write to file");
 
     fs::remove_file(test_file).unwrap();
 }
