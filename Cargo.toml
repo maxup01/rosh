@@ -1,6 +1,18 @@
 [package]
-name = "rosh"
+name = "romash"
 version = "0.1.0"
 edition = "2024"
 
+[workspace]
+members = ["directory", "env", "error", "executor", "parser", "util"]
+
+[workspace.dependencies]
+error = { path = "./error" }
+util = { path = "./util" }
+nix = { version = "0.31.0" }
+windows = { version = "0.62.0" }
+regex = { version = "1.12.0" }
+tempfile = { version = "3.24.0" }
+
 [dependencies]
+executor = { path = "./executor" }

@@ -1,3 +1,5 @@
+use executor::Executor;
+
 fn main() {
-    println!("Hello, world!");
+    Executor::run();
 }

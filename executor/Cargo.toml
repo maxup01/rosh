@@ -1,0 +1,16 @@
+[package]
+name = "executor"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+directory = { path = "../directory" }
+parser = { path = "../parser" }
+util = { workspace = true }
+env = { path = "../env" }
+
+[target.'cfg(unix)'.dependencies]
+nix = { workspace = true, features = ["fs", "process"] }
+
+[target.'cfg(windows)'.dependencies]
+windows = { workspace = true, features = ["Win32_Foundation", "Win32_System_LibraryLoader"] }
